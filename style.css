@@ -1,0 +1,236 @@
+/* ===== General Styling ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(to bottom, #a8edea, #fed6e3);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== Header + Navigation ===== */
+header {
+  background: rgba(0, 128, 0, 0.85);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Section Layout ===== */
+section {
+  padding: 60px 20px;
+  min-height: 100vh;
+}
+
+h1, h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #064420;
+}
+
+p {
+  max-width: 800px;
+  margin: auto;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ===== Home Section ===== */
+#home {
+  background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1350&q=80')
+    no-repeat center center/cover;
+  color: white;
+  text-shadow: 1px 1px 5px black;
+}
+
+/* =========================================================
+                    FALLING LEAVES (Causes)
+   ========================================================= */
+#causes {
+  background: rgba(255, 235, 205, 0.85);
+  position: relative;
+  overflow: hidden;
+}
+
+.leaves-area img.leaf {
+  position: absolute;
+  width: 80px;
+  opacity: 0.8;
+  animation: fall 8s linear infinite;
+}
+
+.leaf:nth-child(1) { left: 20%; animation-delay: 0s; }
+.leaf:nth-child(2) { left: 50%; animation-delay: 2s; }
+.leaf:nth-child(3) { left: 70%; animation-delay: 4s; }
+
+@keyframes fall {
+  0% { transform: translateY(-150px) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(200px) rotate(90deg); opacity: 0.8; }
+  100% { transform: translateY(500px) rotate(180deg); opacity: 0; }
+}
+
+/* ===== Card Styling (Causes, Effects, Solutions) ===== */
+.cause-box,
+.effect-box,
+.solution-box {
+  background: white;
+  margin: 30px auto;
+  padding: 20px;
+  max-width: 750px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: 0.3s ease;
+}
+
+/* Hover zoom */
+.cause-box:hover,
+.effect-box:hover,
+.solution-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.cause-box img,
+.effect-box img,
+.solution-box img {
+  max-width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* =========================================================
+                 SLIDE-UP ANIMATION FOR ALL CARDS
+   ========================================================= */
+.card-animate {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+                  MOVING CLOUDS (Effects)
+   ========================================================= */
+#effects {
+  background: rgba(173, 216, 230, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  opacity: 0.9;
+  animation: cloudMove 40s linear infinite;
+}
+
+.small { width: 150px; }
+.big { width: 250px; }
+
+@keyframes cloudMove {
+  0% { transform: translateX(-300px); opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { transform: translateX(1500px); opacity: 1; }
+}
+
+/* =========================================================
+                GROWING PLANTS (Solutions)
+   ========================================================= */
+#solutions {
+  background: rgba(144, 238, 144, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.plant-area {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.plant {
+  width: 120px;
+  opacity: 0;
+  transform: scale(0);
+  animation: growPlant 3s ease forwards;
+}
+
+.plant:nth-child(2) { animation-delay: 1s; }
+.plant:nth-child(3) { animation-delay: 2s; }
+
+@keyframes growPlant {
+  0% { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* =========================================================
+                    Feedback Form Styling
+   ========================================================= */
+form {
+  max-width: 500px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input, textarea, button {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+button {
+  background-color: #064420;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0b6623;
+}
+
+/* =========================================================
+                      Floating Background Particles
+   ========================================================= */
+.particle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: float 10s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-500px) translateX(100px); }
+  100% { transform: translateY(0) translateX(0); }
+}
